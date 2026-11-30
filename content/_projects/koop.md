@@ -14,7 +14,7 @@ synced:
   forks: 134
   language: JavaScript
   homepage: http://koopjs.github.io
-  pushed_at: '2026-11-16'
+  pushed_at: '2026-11-30'
   topics:
   - api
   - arcgis
