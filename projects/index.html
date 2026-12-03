@@ -5,8 +5,19 @@ title: Projects
 <div class="wrap">
   <h1>Projects</h1>
   <p class="lede">Software, maps and civic tools, from spacecraft simulation to open data platforms.</p>
+  {%- assign ranked = site.projects | sort: "order_rank" %}
+  {%- assign current = ranked | where: "current", true %}
+  {%- if current.size > 0 %}
+  <section class="era">
+    <h2>Current</h2>
+    <div class="grid cols-3">
+      {%- for p in current %}{% include project-card.html item=p %}{% endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- comment %} Eras follow _data/eras.yml (newest first); projects in each run featured first, then newest first. Current projects appear only above. {% endcomment %}
   {%- for era in site.data.eras %}
-  {%- assign items = site.projects | where: "era", era.key | sort: "title" %}
+  {%- assign items = ranked | where: "era", era.key | where_exp: "p", "p.current != true" %}
   {%- if items.size > 0 %}
   <section class="era">
     <h2>{{ era.label }}</h2>

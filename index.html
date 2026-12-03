@@ -41,8 +41,8 @@ title: High Earth Orbit
   </section>
 
   <section>
-    <div class="section-head"><h2>Projects</h2><a href="/projects/">All projects by era</a></div>
-    {%- assign featured = site.projects | where: "featured", true %}
+    <div class="section-head"><h2>Projects</h2><a href="/projects/">All projects</a></div>
+    {%- assign featured = site.projects | where: "featured", true | sort: "order_rank" %}
     <div class="grid cols-3">
       {%- for p in featured limit: 6 %}{% include project-card.html item=p %}{% endfor %}
     </div>

@@ -7,7 +7,7 @@ content/
   _posts/      articles: 2004-2017 archive (HTML from the old WordPress export) and new posts
   _external/   articles published elsewhere; listed with writing, linked to their own URL
   _talks/      talks, with YouTube video and slides
-  _projects/   software and civic projects, grouped by era (_data/eras.yml)
+  _projects/   software and civic projects: current ones first, then by era (_data/eras.yml), newest first
   _photos/     Flickr albums
 _data/         homepage text (home.yml), project eras, Flickr and GitHub include/exclude lists, YouTube video map
 _layouts/ _includes/ assets/css/   the site design (matches the WordPress theme)
