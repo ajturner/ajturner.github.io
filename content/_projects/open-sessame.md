@@ -3,11 +3,14 @@ source_id: github:ajturner/spacecraft
 title: Open-SESSAME
 era: aerospace
 status: archived
+year: 2003
 github: ajturner/spacecraft
 repo: https://github.com/ajturner/spacecraft
 role: Author (graduate thesis, Virginia Tech)
-summary: 'Spacecraft simulation framework: toolkits and libraries for modeling, testing and analysis of
-  spacecraft.'
+summary: 'Open-Source Extensible Spacecraft Simulation And Modeling Environment: the GPL C++ framework
+  from my Virginia Tech master''s thesis, for testing satellite algorithms against models you can read
+  and extend.'
+writeup_url: https://highearthorbit.com/articles/open-sessame-at-smc-it/
 featured: true
 synced:
   pages_url: https://ajturner.github.io/spacecraft/
@@ -23,4 +26,10 @@ synced:
   url: https://github.com/ajturner/spacecraft
 ---
 
-[A paragraph on the problem, your role, and what came of it.]
+When I started graduate work in the Space Systems Simulation Laboratory at Virginia Tech, every spacecraft simulator I could find was either a closed commercial package or a freeware tool that only did one thing, rigid-body attitude on one platform, or visualization with nothing underneath. To test a new attitude control algorithm, like my [neural network controller](/projects/spacecraft-neural-networks/), you had to trust a black box or write the whole simulator yourself. So I wrote one meant to be shared.
+
+Open-SESSAME, the Open-Source Extensible Spacecraft Simulation And Modeling Environment, became my master's thesis, defended in June 2003 with Dr. Christopher Hall chairing my committee. It is about 30,000 lines of object-oriented C++ under the GPL: reference frames, attitude kinematics in every common representation (Euler angles, direction cosines, quaternions, modified Rodrigues parameters), attitude and orbit dynamics, disturbance torques from aerodynamics, magnetics, gravity gradient and solar radiation, and propagators that couple the two. The point was that a student or researcher could read the code to convince themselves it was right, then plug in their own components or real flight hardware.
+
+It lived on SourceForge, with users and developers mailing lists, and was used in the lab at Virginia Tech and by researchers elsewhere. In 2006 a paper on it, "The Development and Use of Open-source Spacecraft Simulation and Control Software for Education and Research," was accepted at NASA JPL's Space Mission Challenges for Information Technology conference. I couldn't make it to Pasadena, so Katie Betchold hung my 3-by-4-foot poster and gave the two-minute precis for me ([the post](/articles/open-sessame-at-smc-it/)). In 2014 I moved the code to GitHub, where it still is.
+
+- [An Open-Source, Extensible Spacecraft Simulation Framework](/assets/files/Turner%20-%20An%20Open-Source%20Extensible%20Spacecraft%20Simulation%20Framework.pdf) (master's thesis, PDF, 105 pages)
