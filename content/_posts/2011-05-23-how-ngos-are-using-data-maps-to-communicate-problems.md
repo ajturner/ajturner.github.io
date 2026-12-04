@@ -1,7 +1,7 @@
 ---
-source_id: post:2011-05-23-ngos-data-and-maps
-title: NGOs, Data and Maps
-slug: ngos-data-and-maps
+source_id: post:2011-05-23-how-ngos-are-using-data-maps-to-communicate-problems
+title: How NGOs Are Using Data Maps to Communicate Problems
+slug: how-ngos-are-using-data-maps-to-communicate-problems
 date: '2011-05-23'
 summary: With their international reach, abundance of data, and lack of access to data scientists, NGOs
   can benefit greatly from being able to employ easy to use data analysis and mapping technologies.
