@@ -1,0 +1,103 @@
+# Spans and milestones for the Timeline page (/timeline/). Talks, writing and photo albums
+# come from their collections automatically; this file holds what isn't a page on the site.
+#
+# Dates are YYYY-MM or YYYY-MM-DD. Leave `end` empty for "now". `approx: true` marks a date
+# that is a best guess and should be checked.
+
+lanes:
+  - key: education
+    label: Education
+  - key: work
+    label: Work
+  - key: community
+    label: Community
+  - key: home
+    label: Home
+
+spans:
+  - lane: education
+    label: University of Virginia
+    detail: BS Aerospace Engineering, minor in Computer Science; UVA Solar Airship
+    start: 1996-09
+    end: 2000-05
+    url: /projects/uva-solar-airship/
+  - lane: education
+    label: Virginia Tech
+    detail: MS Aerospace Engineering; HokieSat systems lead; Open-SESSAME thesis
+    start: 2000-05
+    end: 2003-08
+    url: /projects/open-sessame/
+
+  - lane: work
+    label: Analytical Graphics
+    detail: Software developer (summer), satellite modeling, Malvern, PA
+    start: 1998-05
+    end: 1998-08
+  - lane: work
+    label: Astrium
+    detail: Engineering intern on the GOCE spacecraft, Friedrichshafen, Germany
+    start: 2002-05
+    end: 2002-12
+    url: /projects/goce/
+  - lane: work
+    label: Realtime Technologies
+    detail: Systems development engineer, real-time vehicle simulation, Royal Oak, MI
+    start: 2003-05
+    end: 2006-06
+    approx: true
+  - lane: work
+    label: Mapufacture
+    detail: Geospatial consulting, then co-founder of Mapufacture
+    start: 2006-06
+    end: 2008-03
+    approx: true
+  - lane: work
+    label: GeoIQ
+    detail: CTO of FortiusOne / GeoIQ (GeoCommons), which acquired Mapufacture
+    start: 2008-03
+    end: 2012-07
+    approx: true
+  - lane: work
+    label: Esri
+    detail: CTO, Esri R&D Center Washington, DC, and CTO of ArcGIS Hub
+    start: 2012-07
+    end:
+
+  - lane: community
+    label: CrisisCommons
+    detail: Co-founder of the volunteer disaster-response technology community
+    start: 2009-06
+    end: 2012-12
+    approx: true
+
+  - lane: home
+    label: Charlottesville
+    start: 1996-09
+    end: 2000-05
+  - lane: home
+    label: Blacksburg
+    start: 2000-05
+    end: 2003-05
+  - lane: home
+    label: Michigan
+    detail: Northville, then Ann Arbor
+    start: 2003-05
+    end: 2008-08
+  - lane: home
+    label: Washington, DC
+    start: 2008-08
+    end:
+
+milestones:
+  - date: 2000-07
+    label: Airship Convention paper, Friedrichshafen
+  - date: 2007-01-22
+    label: Introduction to Neogeography (O'Reilly)
+    url: /articles/introduction-to-neogeography/
+  - date: 2008-08
+    label: Moved to Washington, DC
+  - date: 2012-07
+    label: Esri acquires GeoIQ
+
+# Major personal trips that don't have a photo album on the site. Albums are added automatically.
+trips: []
