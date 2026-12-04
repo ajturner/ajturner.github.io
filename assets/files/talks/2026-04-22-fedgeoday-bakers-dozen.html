@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baker's Dozen Explorer</title>
+<meta name="description" content="Denice Ross's Baker's Dozen of essential geospatial datasets from FedGeoDay 2026, sorted by who produces the observations.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5f5d57;--line:#dedbd2;--card:#ffffff;--fed:#2f5d8a;--net:#3d7a4f;--cur:#9a6a1f;--none:#8a3d5c;--chip:#efece4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ecebe6;--muted:#a8a69f;--line:#33322f;--card:#1f1f1d;--fed:#7fb0de;--net:#86c497;--cur:#e0b36a;--none:#de8fb0;--chip:#2a2927}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ecebe6;--muted:#a8a69f;--line:#33322f;--card:#1f1f1d;--fed:#7fb0de;--net:#86c497;--cur:#e0b36a;--none:#de8fb0;--chip:#2a2927}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 14px}
+.lede{color:var(--muted)}
+a{color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.9rem}
+button{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.count{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.9rem;color:var(--muted);margin:0 0 16px}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.tally div{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card)}
+.tally b{display:block;font-size:1.6rem;line-height:1.1}
+.tally span{font-size:.8rem;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:14px 16px}
+li h2{font-size:1.1rem;margin:0 0 2px}
+.meta{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.82rem;color:var(--muted);margin:0 0 8px}
+.tag{display:inline-block;font-weight:600;color:var(--c)}
+li p{margin:0 0 6px}
+.use{color:var(--muted);font-size:.95rem}
+footer{margin-top:28px;font-size:.9rem;color:var(--muted)}
+@media (max-width:560px){.tally{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Baker's Dozen Explorer</h1>
+<p class="lede">At FedGeoDay on April 22, 2026, Denice Ross opened with a "Baker's Dozen" of essential geospatial datasets. During her keynote I photographed the slide and had Claude sort the thirteen by who actually produces the observations, rather than who hosts the download. This page rebuilds that sorting. The write-up is <a href="../../../articles/seven-of-thirteen/">Seven of Thirteen</a>.</p>
+
+<div class="tally" aria-label="Datasets by category">
+  <div style="--c:var(--fed)"><b style="color:var(--fed)">7</b><span>Federal production</span></div>
+  <div><b style="color:var(--net)">3</b><span>Federal coordination, network production</span></div>
+  <div><b style="color:var(--cur)">2</b><span>Federal curation of others' data</span></div>
+  <div><b style="color:var(--none)">1</b><span>No canonical version</span></div>
+</div>
+
+<div class="bar" role="group" aria-label="Filter by category">
+  <button type="button" data-f="all" aria-pressed="true">All 13</button>
+  <button type="button" data-f="fed" aria-pressed="false">Federal production</button>
+  <button type="button" data-f="net" aria-pressed="false">Network production</button>
+  <button type="button" data-f="cur" aria-pressed="false">Federal curation</button>
+  <button type="button" data-f="none" aria-pressed="false">No canonical version</button>
+  <button type="button" data-f="notfed" aria-pressed="false">Not federally produced (6)</button>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<ul id="list"></ul>
+
+<footer>
+<p>The categories are my own reading of each dataset's sources, from the analysis I used on the panel. The example uses come from the use cases collected at <a href="https://essentialdata.us/use-cases">essentialdata.us</a>. Corrections welcome on <a href="https://nullisland.social/@ajturner">Mastodon</a>.</p>
+<p>Andrew Turner · <a href="../../../talks/2026-04-22-fedgeoday-2026/">FedGeoDay 2026 panel</a></p>
+</footer>
+</main>
+<script>
+const CAT = {
+  fed:  {label: "Federal production", color: "var(--fed)"},
+  net:  {label: "Federal coordination, network production", color: "var(--net)"},
+  cur:  {label: "Federal curation of others' data", color: "var(--cur)"},
+  none: {label: "No canonical version", color: "var(--none)"}
+};
+const DATA = [
+  {name: "NEXRAD weather radar", agency: "NOAA", cat: "fed", why: "About 160 Doppler radars, decades of capital investment and continuous operations.", use: "Flight planners assess bird-strike risk from radar returns."},
+  {name: "USGS groundwater levels", agency: "USGS", cat: "fed", why: "Measured through the USGS monitoring-well network.", use: "A property owner in rural Louisiana locates a well site."},
+  {name: "National Flood Hazard Layer", agency: "FEMA", cat: "fed", why: "Tied to the legal machinery of the National Flood Insurance Program.", use: "A family compares the flood risk of homes they are considering."},
+  {name: "National Fire Danger Rating System", agency: "USDA Forest Service", cat: "fed", why: "Federal fire weather observations and ratings.", use: "A youth group sees an \"extreme\" wildfire rating at its campsite."},
+  {name: "National Blend of Models and WRF", agency: "NOAA", cat: "fed", why: "Forecast models run on federal supercomputers.", use: "A first-responder tool built by an AI company uses the forecasts."},
+  {name: "GEOS composition forecast (GEOS-CF)", agency: "NASA", cat: "fed", why: "Global atmospheric modeling on NASA compute.", use: "Construction workers get air-quality warnings."},
+  {name: "LEHD commuting data", agency: "Census Bureau", cat: "fed", why: "Built from wage records that only the Census Bureau can legally use.", use: "Commuters get faster transit corridors."},
+  {name: "North American Bat Monitoring Program (NABat)", agency: "USGS", cat: "net", why: "About 300 partner organizations contribute observations using a shared protocol.", use: "Energy and land developers avoid harming bat populations."},
+  {name: "Argo floats", agency: "NOAA", cat: "net", why: "Ocean floats deployed by roughly thirty nations; the U.S. operates part of the fleet.", use: "A shipping startup trains a routing model on ocean data."},
+  {name: "CDC PLACES", agency: "CDC", cat: "net", why: "Small-area estimates modeled on top of health surveys that the states administer.", use: "Rural residents get mobile health screenings where services are short."},
+  {name: "HIFLD Open", agency: "DHS", cat: "cur", why: "Compiled infrastructure layers from many federal, state and local sources; the review of what could be shared was much of the work.", use: "Utility analysts prioritize hurricane repairs; emergency managers plan evacuation routes."},
+  {name: "Vegetation Health Index", agency: "NOAA", cat: "cur", why: "Derived from a satellite data stream whose continuity isn't guaranteed.", use: "Drought-hit farmers get tax relief through the U.S. Drought Monitor."},
+  {name: "Sea level rise projections", agency: "NOAA, with NASA and others", cat: "none", why: "Several agencies, states and nonprofits publish projections that don't all agree.", use: "Business owners rebuilding after coastal flooding decide how high to mount HVAC equipment."}
+];
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+function esc(s){return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
+function render(f){
+  const rows = DATA.filter(d => f === "all" || d.cat === f || (f === "notfed" && d.cat !== "fed"));
+  list.innerHTML = rows.map(d => `<li style="--c:${CAT[d.cat].color}">
+    <h2>${esc(d.name)}</h2>
+    <p class="meta"><span class="tag">${esc(CAT[d.cat].label)}</span> · ${esc(d.agency)}</p>
+    <p>${esc(d.why)}</p>
+    <p class="use">Example use: ${esc(d.use)}</p></li>`).join("");
+  count.textContent = `Showing ${rows.length} of ${DATA.length} datasets`;
+}
+document.querySelectorAll("button[data-f]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("button[data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render(b.dataset.f);
+}));
+render("all");
+</script>
+</body>
+</html>
