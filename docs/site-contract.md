@@ -27,7 +27,7 @@ Each rule names where it is implemented and what enforces it. A rule with no che
 | Photo album | `/photos/<file name>/` |
 | Category, tag | `/articles/category/<term slug>/`, `/articles/tag/<term slug>/` |
 | Category and tag indexes | `/articles/category/`, `/articles/tag/` |
-| Section pages | `/articles/`, `/projects/`, `/talks/`, `/photos/`, `/about/`, `/now/` |
+| Section pages | `/articles/`, `/projects/`, `/talks/`, `/photos/`, `/about/`, `/now/`, `/timeline/` |
 | Feeds | `/feed.xml` (writing), `/talks/feed.xml`, `/projects/feed.xml` |
 | Old feed address | `/feed/` points readers to `/feed.xml` |
 

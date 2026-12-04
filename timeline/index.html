@@ -1,0 +1,75 @@
+---
+layout: default
+title: Timeline
+summary: Where I've studied, worked and lived since 1996, with every talk, article and photo album placed along the way.
+---
+{%- assign tl = site.data.timeline -%}
+<div class="wrap timeline-page">
+  <h1>Timeline</h1>
+  <p class="lede">Where I've studied, worked and lived since 1996, with every talk and article placed along the way. Trips are bars as long as the trip, lighter for work travel and striped where the dates are approximate. Drag across the timeline, or use the slider or arrow keys, to see what was happening at any point.</p>
+
+  <div class="tl-controls" role="group" aria-label="Timeline controls">
+    <span class="tl-label">Zoom</span>
+    <button type="button" data-zoom="1" aria-pressed="true">All</button>
+    <button type="button" data-zoom="3" aria-pressed="false">Decade</button>
+    <button type="button" data-zoom="8" aria-pressed="false">Few years</button>
+    <span class="tl-label tl-show">Show</span>
+    <label><input type="checkbox" data-layer="talks" checked> Talks</label>
+    <label><input type="checkbox" data-layer="writing" checked> Writing</label>
+    <label><input type="checkbox" data-layer="trips" checked> Trips</label>
+  </div>
+
+  <div class="tl-frame">
+    <div class="tl-labels" id="tl-labels" aria-hidden="true"></div>
+    <div class="tl-viewport" id="tl-viewport" tabindex="0" aria-label="Timeline. Use the left and right arrow keys to move through time.">
+      <div class="tl-canvas" id="tl-canvas"></div>
+    </div>
+  </div>
+  <input class="tl-slider" id="tl-slider" type="range" min="0" max="1000" value="1000" aria-label="Date on the timeline">
+
+  <div class="tl-detail" id="tl-detail" aria-live="polite"></div>
+
+  <noscript><p>The interactive timeline needs JavaScript. Everything on it is also listed on the <a href="/articles/">Writing</a>, <a href="/talks/">Talks</a>, <a href="/photos/">Photos</a> and <a href="/about/">About</a> pages.</p></noscript>
+</div>
+
+<script id="tl-data" type="application/json" data-base="{{ site.baseurl }}">
+{
+  "lanes": {{ tl.lanes | jsonify }},
+  "spans": [
+    {%- for s in tl.spans %}
+    {"lane": {{ s.lane | jsonify }}, "label": {{ s.label | jsonify }}, "detail": {{ s.detail | default: "" | jsonify }}, "start": {{ s.start | jsonify }}, "end": {{ s.end | default: "" | jsonify }}, "approx": {% if s.approx %}true{% else %}false{% endif %}, "url": {{ s.url | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "milestones": [
+    {%- for m in tl.milestones %}
+    {"d": {{ m.date | jsonify }}, "t": {{ m.label | jsonify }}, "u": {{ m.url | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "talks": [
+    {%- assign talks = site.talks | sort: "date" %}
+    {%- for t in talks %}{% unless t.draft_badge %}
+    {"d": {{ t.date | date: "%Y-%m-%d" | jsonify }}, "t": {{ t.title | jsonify }}, "e": {{ t.event | default: "" | jsonify }}, "u": {{ t.url | jsonify }}},
+    {%- endunless %}{% endfor %}
+    null
+  ],
+  "writing": [
+    {%- assign writing = site.posts | concat: site.external | sort: "date" %}
+    {%- for w in writing %}{% unless w.draft_badge %}
+    {"d": {{ w.date | date: "%Y-%m-%d" | jsonify }}, "t": {{ w.title | strip_html | jsonify }}, "e": {{ w.publication | default: "" | jsonify }}, "u": {{ w.url | jsonify }}},
+    {%- endunless %}{% endfor %}
+    null
+  ],
+  "trips": [
+    {%- assign trip_urls = tl.trips | map: "url" | join: " " | append: " " %}
+    {%- for tr in tl.trips %}
+    {"d": {{ tr.start | jsonify }}, "end": {{ tr.end | default: "" | jsonify }}, "t": {{ tr.label | jsonify }}, "e": {{ tr.place | default: "" | jsonify }}, "u": {{ tr.url | default: "" | jsonify }}, "tk": {{ tr.kind | default: "personal" | jsonify }}, "approx": {% if tr.approx %}true{% else %}false{% endif %}},
+    {%- endfor %}
+    {%- assign albums = site.photos | sort: "date" %}
+    {%- for a in albums %}{% unless a.draft_badge %}{% assign key = a.url | append: " " %}{% unless trip_urls contains key %}
+    {"d": {{ a.date | date: "%Y-%m-%d" | jsonify }}, "t": {{ a.title | jsonify }}, "e": {{ a.place | default: "" | jsonify }}, "u": {{ a.url | jsonify }}},
+    {%- endunless %}{% endunless %}{% endfor %}
+    null
+  ]
+}
+</script>
+<script src="/assets/js/timeline.js" defer></script>
