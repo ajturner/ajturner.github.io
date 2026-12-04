@@ -243,3 +243,8 @@ a.tl-span:hover { filter: brightness(1.1); color: #fff; }
   .tl-lane-label { font-size: 0.625rem; padding: 0 0.4rem; }
   .tl-show { margin-left: 0; }
 }
+/* Trips drawn as bars for their length (timeline page) */
+.tl-trip { position: absolute; top: 50%; height: 12px; margin-top: -6px; border-radius: 3px; background-color: #2F7A5B; min-width: 4px; z-index: 1; }
+.tl-trip-work { background-color: #7FA894; }
+.tl-trip.approx { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.3) 0 3px, transparent 3px 6px); }
+.tl-trip:hover { outline: 2px solid var(--contrast); outline-offset: 1px; z-index: 2; }

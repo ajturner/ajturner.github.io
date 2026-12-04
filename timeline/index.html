@@ -6,7 +6,7 @@ summary: Where I've studied, worked and lived since 1996, with every talk, artic
 {%- assign tl = site.data.timeline -%}
 <div class="wrap timeline-page">
   <h1>Timeline</h1>
-  <p class="lede">Where I've studied, worked and lived since 1996, with every talk, article and trip placed along the way. Drag across the timeline, or use the slider or arrow keys, to see what was happening at any point.</p>
+  <p class="lede">Where I've studied, worked and lived since 1996, with every talk and article placed along the way. Trips are bars as long as the trip, lighter for work travel and striped where the dates are approximate. Drag across the timeline, or use the slider or arrow keys, to see what was happening at any point.</p>
 
   <div class="tl-controls" role="group" aria-label="Timeline controls">
     <span class="tl-label">Zoom</span>
@@ -60,13 +60,14 @@ summary: Where I've studied, worked and lived since 1996, with every talk, artic
     null
   ],
   "trips": [
-    {%- assign albums = site.photos | sort: "date" %}
-    {%- for a in albums %}{% unless a.draft_badge %}
-    {"d": {{ a.date | date: "%Y-%m-%d" | jsonify }}, "t": {{ a.title | jsonify }}, "e": {{ a.place | default: "" | jsonify }}, "u": {{ a.url | jsonify }}},
-    {%- endunless %}{% endfor %}
+    {%- assign trip_urls = tl.trips | map: "url" | join: " " | append: " " %}
     {%- for tr in tl.trips %}
-    {"d": {{ tr.date | jsonify }}, "t": {{ tr.label | jsonify }}, "e": {{ tr.place | default: "" | jsonify }}, "u": {{ tr.url | default: "" | jsonify }}},
+    {"d": {{ tr.start | jsonify }}, "end": {{ tr.end | default: "" | jsonify }}, "t": {{ tr.label | jsonify }}, "e": {{ tr.place | default: "" | jsonify }}, "u": {{ tr.url | default: "" | jsonify }}, "tk": {{ tr.kind | default: "personal" | jsonify }}, "approx": {% if tr.approx %}true{% else %}false{% endif %}},
     {%- endfor %}
+    {%- assign albums = site.photos | sort: "date" %}
+    {%- for a in albums %}{% unless a.draft_badge %}{% assign key = a.url | append: " " %}{% unless trip_urls contains key %}
+    {"d": {{ a.date | date: "%Y-%m-%d" | jsonify }}, "t": {{ a.title | jsonify }}, "e": {{ a.place | default: "" | jsonify }}, "u": {{ a.url | jsonify }}},
+    {%- endunless %}{% endunless %}{% endfor %}
     null
   ]
 }

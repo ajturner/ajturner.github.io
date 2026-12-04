@@ -77,6 +77,15 @@ spans:
   - lane: home
     label: Blacksburg
     start: 2000-05
+    end: 2002-05
+  - lane: home
+    label: Friedrichshafen
+    detail: Lived in Germany while working on GOCE at Astrium
+    start: 2002-05
+    end: 2002-12
+  - lane: home
+    label: Blacksburg
+    start: 2003-01
     end: 2003-05
   - lane: home
     label: Michigan
@@ -99,5 +108,191 @@ milestones:
   - date: 2012-07
     label: Esri acquires GeoIQ
 
-# Major personal trips that don't have a photo album on the site. Albums are added automatically.
-trips: []
+# Major trips, drawn as bars for their length. `kind` is personal or work. `url` links to the
+# album on this site if there is one (that album then isn't drawn twice), otherwise to Flickr
+# or a post. Photo albums added to the site later appear as points until they're listed here.
+# Sources: Flickr album dates and descriptions, Travel posts, airline confirmations, Notion trips.
+trips:
+  - label: Scandinavia
+    place: Stockholm, Malmö and Midsummer in Torna Hällestad, Sweden (engaged to Corrie)
+    kind: personal
+    start: 2005-06-12
+    end: 2005-06-26
+    approx: true
+    url: https://www.flickr.com/photos/51648834@N00/albums/512780
+  - label: Central Europe
+    place: Munich, Prague, Vienna and Budapest
+    kind: personal
+    start: 2006-05-31
+    end: 2006-06-11
+    url: /articles/latest-travel-lessons-learned/
+  - label: FOSS4G 2006 and EuroFoo
+    place: Lausanne, Switzerland, and the Netherlands
+    kind: work
+    start: 2006-09-10
+    end: 2006-09-20
+    approx: true
+    url: https://www.flickr.com/photos/51648834@N00/albums/72157600934310784
+  - label: New Zealand honeymoon
+    place: Three weeks, Auckland to Christchurch, with a 47-hour layover in Seoul on the way home
+    kind: personal
+    start: 2006-12-24
+    end: 2007-01-17
+    approx: true
+    url: https://www.flickr.com/photos/51648834@N00/albums/72157594451106655
+  - label: Hawaii
+    place: Honolulu, Oahu, and Poipu Beach, Kauai
+    kind: personal
+    start: 2007-06-30
+    end: 2007-07-07
+    approx: true
+    url: https://www.flickr.com/photos/51648834@N00/albums/72157600745424074
+  - label: England
+    place: London, State of the Map in Manchester, GUADEC in Birmingham
+    kind: work
+    start: 2007-07-10
+    end: 2007-07-22
+    approx: true
+    url: https://www.flickr.com/photos/51648834@N00/albums/72157600969634836
+  - label: FOSS4G 2007
+    place: Victoria, British Columbia
+    kind: work
+    start: 2007-09-24
+    end: 2007-09-27
+    url: https://www.flickr.com/photos/51648834@N00/albums/72157602134248864
+  - label: China
+    place: Hong Kong, Guilin, Shanghai, Nanjing, Xi'an and Beijing; Christmas on the Great Wall
+    kind: personal
+    start: 2007-12-11
+    end: 2008-01-01
+    approx: true
+    url: /articles/thoughts-on-china/
+  - label: Rome
+    place: Rome, Italy
+    kind: personal
+    start: 2008-02
+    end: 2008-02-10
+    approx: true
+    url: https://www.flickr.com/photos/51648834@N00/albums/72157604463394623
+  - label: Africa and London
+    place: Mapping workshops in Nairobi, FOSS4G in Cape Town, Tech4Africa in Johannesburg, Mbabane, then Future of Web Apps in London
+    kind: work
+    start: 2008-09-21
+    end: 2008-10-10
+    url: /articles/upcoming-travel-and-conferences-north-america-africa-europe/
+  - label: Kenya
+    place: Nairobi, with Corrie
+    kind: work
+    start: 2009-10-23
+    end: 2009-11-02
+  - label: Northern India
+    place: Agra, Jaipur, Varanasi and Delhi (Corrie at the Indo-US Frontiers of Engineering forum)
+    kind: personal
+    start: 2010-03-11
+    end: 2010-03-25
+    approx: true
+    url: /articles/namste-from-india/
+  - label: Last Shuttle launch
+    place: STS-135, Kennedy Space Center, Florida
+    kind: personal
+    start: 2011-07-07
+    end: 2011-07-09
+    approx: true
+    url: https://www.flickr.com/photos/51648834@N00/albums/72157627044072715
+  - label: Galápagos
+    place: Eight days on a boat with Corrie, Mae and Larry
+    kind: personal
+    start: 2011-11-22
+    end: 2011-11-30
+    approx: true
+    url: https://www.flickr.com/photos/51648834@N00/albums/72157628438191887
+  - label: TechCamp Tel Aviv and Ramallah
+    place: U.S. State Department TechCamps, Israel and Palestine
+    kind: work
+    start: 2012-04-28
+    end: 2012-05-04
+    approx: true
+    url: /talks/2012-05-02-techcamp-ramallah/
+  - label: Iceland and Scotland
+    place: Reykjavik, then Glasgow and the Highlands
+    kind: personal
+    start: 2014-06-13
+    end: 2014-06-22
+    url: https://www.flickr.com/photos/51648834@N00/albums/72157645860998454
+  - label: Everglades
+    place: Everglades National Park, Florida
+    kind: personal
+    start: 2022-02-18
+    end: 2022-02-22
+    approx: true
+    url: /photos/everglades-2022/
+  - label: Costa Rica
+    place: Costa Rica
+    kind: personal
+    start: 2022-06-11
+    end: 2022-07-10
+    approx: true
+    url: /photos/costa-rica-2022/
+  - label: Arizona
+    place: Sonoran desert and Pima Air & Space Museum
+    kind: personal
+    start: 2023-02-21
+    end: 2023-02-25
+    approx: true
+    url: /photos/arizona-2023/
+  - label: Greece
+    place: Athens, Delphi, Olympia, Monemvasia, Nafplio, Epidaurus, Mycenae
+    kind: personal
+    start: 2023-04-14
+    end: 2023-04-23
+    approx: true
+    url: /photos/greece-2023/
+  - label: Ireland
+    place: Dublin around to Galway and Brú na Bóinne
+    kind: personal
+    start: 2024-04-10
+    end: 2024-04-21
+    url: /photos/ireland-2024/
+  - label: Acadia
+    place: Mount Desert Island, Maine
+    kind: personal
+    start: 2024-10-09
+    end: 2024-10-14
+    url: /photos/acadia-2024/
+  - label: London and Normandy
+    place: London, Bletchley Park, Portsmouth, Normandy beaches, Mont St Michel, Paris
+    kind: personal
+    start: 2025-04-12
+    end: 2025-04-20
+    url: /photos/normandy-2025/
+  - label: Northern Michigan
+    place: Neebish Island wedding, the Upper Peninsula and Mackinac Island
+    kind: personal
+    start: 2025-06-20
+    end: 2025-06-30
+    url: /photos/michigan-2025/
+  - label: Okpik dog-sled trek
+    place: Northern Tier, Isabella, Minnesota, with Troop 380
+    kind: personal
+    start: 2026-01-30
+    end: 2026-02-03
+    url: https://www.flickr.com/photos/51648834@N00/albums/72177720312780630
+  - label: Philippines
+    place: Manila, Puerto Galera and Lake Taal
+    kind: personal
+    start: 2026-04-09
+    end: 2026-04-19
+    url: /photos/philippines-2026/
+  - label: Maine High Adventure
+    place: Canoe trek from Matagamon with Troop 380
+    kind: personal
+    start: 2026-08-02
+    end: 2026-08-09
+    url: https://www.flickr.com/photos/51648834@N00/albums/72177720335144143
+  - label: Pisgah
+    place: Pisgah Astronomical Research Institute and Pisgah National Forest, North Carolina
+    kind: personal
+    start: 2026-08-11
+    end: 2026-08-14
+    approx: true
+    url: /photos/pisgah-national-forest-2026/

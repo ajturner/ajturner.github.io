@@ -32,8 +32,16 @@
 
   data.spans.forEach(function (s) { s.s = parse(s.start); s.e = s.end ? parse(s.end) : now; });
   ["milestones", "talks", "writing", "trips"].forEach(function (k) {
-    data[k].forEach(function (p) { p.date = parse(p.d); p.kind = k; });
+    data[k].forEach(function (p) {
+      p.date = parse(p.d); p.kind = k;
+      if (p.end) p.endDate = parse(p.end);
+      if (p.tk) p.tripKind = p.tk;
+    });
   });
+  function days(p) { return Math.round((p.endDate - p.date) / 86400000) + 1; }
+  function tripWhen(p) {
+    return fmtDay(p.date) + " – " + fmtDay(p.endDate) + " (" + (p.approx ? "about " : "") + days(p) + " days)";
+  }
 
   var visible = { talks: true, writing: true, trips: true };
   var cursor = now;
@@ -71,9 +79,21 @@
   [["talks", "Talks"], ["writing", "Writing"], ["trips", "Trips"]].forEach(function (pair) {
     var row = el("div", "tl-lane tl-points tl-layer-" + pair[0], canvas);
     laneLabel(pair[1] + " " + data[pair[0]].length, "tl-points tl-layer-" + pair[0]);
-    data[pair[0]].forEach(function (p) { point(row, p, "tl-" + pair[0]); });
+    data[pair[0]].forEach(function (p) { p.endDate ? tripBar(row, p) : point(row, p, "tl-" + pair[0]); });
     layers[pair[0]] = row;
   });
+
+  // A trip with an end date is drawn as a bar for its length. Short trips get a minimum width
+  // so they stay visible at the widest zoom.
+  function tripBar(row, p) {
+    var a = el(p.u ? "a" : "span", "tl-trip tl-trip-" + (p.tripKind || "personal") + (p.approx ? " approx" : ""), row);
+    if (p.u) a.href = href(p.u);
+    a.style.left = pct(p.date) + "%";
+    a.style.width = Math.max(pct(p.endDate) - pct(p.date), 0.25) + "%";
+    a.title = p.t + " · " + tripWhen(p) + (p.e ? " · " + p.e : "");
+    a.setAttribute("aria-label", a.title);
+    a.tabIndex = -1;
+  }
 
   function point(row, p, cls) {
     var a = el(p.u ? "a" : "span", "tl-pt " + cls, row);
@@ -151,10 +171,15 @@
     var t = cursor.getTime();
     var active = data.spans.filter(function (s) { return s.s.getTime() <= t && t <= s.e.getTime(); });
     var windowMs = 1000 * 60 * 60 * 24 * 120; // about four months either side
-    var near = [];
+    var near = [], onTrip = [];
     ["milestones", "talks", "writing", "trips"].forEach(function (k) {
       if (k !== "milestones" && !visible[k]) return;
-      data[k].forEach(function (p) { var dt = Math.abs(p.date.getTime() - t); if (dt <= windowMs) near.push({ p: p, dt: dt }); });
+      data[k].forEach(function (p) {
+        var s = p.date.getTime(), e = p.endDate ? p.endDate.getTime() : s;
+        var dt = t < s ? s - t : (t > e ? t - e : 0);
+        if (dt === 0 && p.endDate) onTrip.push(p);
+        else if (dt <= windowMs) near.push({ p: p, dt: dt });
+      });
     });
     near.sort(function (a, b) { return a.p.date - b.p.date; });
     var LABEL = { milestones: "Milestone", talks: "Talk", writing: "Writing", trips: "Trip" };
@@ -166,6 +191,10 @@
         var name = s.url ? '<a href="' + esc(href(s.url)) + '">' + esc(s.label) + '</a>' : esc(s.label);
         return '<li><span class="tl-kicker tl-' + s.lane + '-text">' + esc(lane ? lane.label : s.lane) + '</span> ' + name +
           (s.detail ? ' <span class="tl-muted">' + esc(s.detail) + '</span>' : '') + '</li>';
+      }).join("") + onTrip.map(function (p) {
+        var name = p.u ? '<a href="' + esc(href(p.u)) + '">' + esc(p.t) + '</a>' : esc(p.t);
+        return '<li><span class="tl-kicker tl-trips-text">Trip · ' + tripWhen(p) + '</span> ' + name +
+          (p.e ? ' <span class="tl-muted">' + esc(p.e) + '</span>' : '') + '</li>';
       }).join("") + '</ul>';
     }
     if (near.length) {
@@ -173,7 +202,7 @@
       html += '<h3>Within about four months</h3><ul class="tl-near">' + shown.map(function (n) {
         var p = n.p;
         var title = p.u ? '<a href="' + esc(href(p.u)) + '">' + esc(p.t) + '</a>' : esc(p.t);
-        return '<li><span class="tl-kicker tl-' + p.kind + '-text">' + LABEL[p.kind] + ' · ' + fmtDay(p.date) + '</span> ' + title +
+        return '<li><span class="tl-kicker tl-' + p.kind + '-text">' + LABEL[p.kind] + ' · ' + (p.endDate ? tripWhen(p) : fmtDay(p.date)) + '</span> ' + title +
           (p.e ? ' <span class="tl-muted">' + esc(p.e) + '</span>' : '') + '</li>';
       }).join("") + '</ul>';
       if (near.length > shown.length) html += '<p class="tl-muted">And ' + (near.length - shown.length) + ' more. Zoom in to see them on the timeline.</p>';
