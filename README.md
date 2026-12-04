@@ -40,6 +40,7 @@ Rules:
 - **Voice.** Posts follow `docs/voice/style-guide.md`, measured from Andrew's own posts and talks. `python -m scripts.heo.voice_check FILE` checks a draft; a Notion page with a `[TK: …]` placeholder left in it does not sync.
 - **Site contract.** `docs/site-contract.md` lists what the site promises (URL patterns, slugs, visibility, redirects, feeds) and the check behind each rule. CI fails a pull request that makes a URL disappear without a redirect or a retirement entry.
 - **WordPress URLs.** `_data/wordpress_urls.yml` lists every URL the WordPress site served that must keep working here; CI fails if the build lacks one. Category and tag pages are generated at `/articles/category/<slug>/` and `/articles/tag/<slug>/` from each post's `categories` and `tags`. Old URLs that moved go in `_data/redirects.yml`. A post whose file name differs from its WordPress slug needs a `slug:` line.
+- **Short notes and links.** The Writing page lists each post's categories and has a category filter. It hides short notes and link posts until the reader ticks *Include short notes and links*. A post counts as brief when it is in a category listed in `heo.brief.categories` (Bookmarks) or has fewer than `heo.brief.words` words of prose, not counting code (`_config.yml`). Set `brief: false` on a short post to list it anyway, or `brief: true` to hide a longer one. Brief posts keep their pages, category pages and feed entries. `_plugins/brief.rb` decides; `tests/brief_test.rb` checks it.
 - **Never change `source_id`.** It is how the publisher finds the matching WordPress post.
 
 ## Content fields
@@ -48,7 +49,7 @@ Common to every type: `source_id` (required), `title`, `slug`, `summary`, `tags`
 
 | Type | Folder | Required | Other fields |
 | --- | --- | --- | --- |
-| article | `_posts` | `date` | `categories`, `banner`, `syndicate_to`, `legacy_url` |
+| article | `_posts` | `date` | `categories`, `banner`, `brief`, `syndicate_to`, `legacy_url` |
 | external_article | `_external` | `date`, `publication`, `url` | |
 | talk | `_talks` | `date`, `event` | `location`, `youtube_id`, `video_url`, `slides_url`, `writeup_url` |
 | project | `_projects` | `era` | `role`, `status`, `year`, `repo`, `demo`, `writeup_url`, `github` (owner/repo for sync) |

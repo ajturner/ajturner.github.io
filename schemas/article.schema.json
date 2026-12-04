@@ -83,6 +83,10 @@
       "default": "markdown",
       "description": "Body format. Posts imported from WordPress keep their original HTML."
     },
+    "brief": {
+      "type": "boolean",
+      "description": "true lists the post as a short note or link on the Writing page (hidden there until shown); false lists it in full even when short. Omit to decide by length and category (heo.brief in _config.yml)."
+    },
     "banner": {
       "type": "string",
       "format": "uri",

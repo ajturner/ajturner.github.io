@@ -118,6 +118,21 @@ a.out::after { content: "\2197"; display: inline-block; margin-left: 0.15em; fon
 .titles li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--rule); }
 .titles time { font: 400 0.8125rem/1.6 var(--mono); color: var(--muted); }
 .jump { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font: 400 0.875rem/1.6 var(--mono); }
+.item-cats { display: block; font: 400 0.75rem/1.5 var(--mono); color: var(--muted); margin-top: 0.1rem; }
+.item-cats a { color: var(--muted); text-decoration: none; }
+.item-cats a:hover { color: var(--accent); text-decoration: underline; }
+.badge-quiet { color: var(--muted); }
+.writing-list.hide-brief .is-brief,
+.titles li[hidden], .year-group[hidden], .jump a[hidden] { display: none; }
+.writing-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 1rem 0 0.5rem; padding: 0.75rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 0.875rem; }
+.writing-filter[hidden] { display: none; }
+.wf-field { display: flex; align-items: center; gap: 0.5rem; }
+.wf-field span { font: 400 0.8125rem/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.wf-field select { font: inherit; color: var(--contrast); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 0.35rem 0.5rem; max-width: 100%; min-height: 2.25rem; }
+.wf-check { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; min-height: 2.25rem; }
+.wf-check input { width: 1rem; height: 1rem; accent-color: var(--accent); }
+.wf-status { flex-basis: 100%; margin: 0; font: 400 0.8125rem/1.5 var(--mono); color: var(--muted); }
+.wf-empty { margin: 2rem 0; color: var(--muted); }
 .terms a { color: var(--muted); }
 .terms a:hover { color: var(--accent); }
 .term-list { list-style: none; margin: 1.5rem 0 0; padding: 0; columns: 3 12rem; column-gap: 2rem; }

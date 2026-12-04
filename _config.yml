@@ -24,6 +24,12 @@ heo:
   headshot: /assets/images/andrew-turner-640.jpg
   # Your projects from this GitHub account appear only if the repo has the `portfolio` topic.
   github_user: ajturner
+  # The Writing page hides short notes and link posts until the reader asks for them.
+  # A post is brief when it is in one of these categories or has fewer prose words
+  # than `words` (code not counted). `brief: true` or `brief: false` on a post overrides.
+  brief:
+    words: 80
+    categories: [Bookmarks]
   flickr_profile: https://www.flickr.com/photos/ajturner/
   links:
     - { label: Mastodon, url: "https://nullisland.social/@ajturner", rel: me }
