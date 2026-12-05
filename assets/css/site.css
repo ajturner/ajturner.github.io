@@ -142,6 +142,9 @@ a.out::after { content: "\2197"; display: inline-block; margin-left: 0.15em; fon
 .prose { font-size: 1.0625rem; color: var(--body); overflow-wrap: anywhere; }
 .prose h2, .prose h3 { margin-top: 2rem; color: var(--contrast); }
 .prose img { border-radius: 4px; }
+.prose figure.diagram { margin: 1.75rem 0; }
+.prose figure.diagram img { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+.prose figure.diagram figcaption { font: 400 0.8125rem/1.5 var(--mono); color: var(--muted); text-align: center; margin-top: 0.5rem; }
 .prose blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
 .prose pre { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem; overflow-x: auto; font: 0.875rem/1.5 var(--mono); }
 .prose code { font-family: var(--mono); font-size: 0.9em; }

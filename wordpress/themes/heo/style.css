@@ -52,6 +52,11 @@ Text Domain: heo
 .heo-photo-grid img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; }
 .heo-photo-credit { font-size: 0.875rem; }
 
+/* Diagrams inside a project or post body. */
+figure.diagram { margin: 1.75rem 0; }
+figure.diagram img { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+figure.diagram figcaption { font-size: 0.8125rem; color: var(--wp--preset--color--muted); text-align: center; margin-top: 0.5rem; }
+
 /* Headshot. */
 .heo-headshot img { border-radius: 6px; aspect-ratio: 4 / 5; object-fit: cover; }
 
