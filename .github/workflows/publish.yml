@@ -4,7 +4,8 @@ name: Publish content
 # Items whose stored hash matches are skipped, so a run only sends what changed.
 # New items are created with the status in the HEO_NEW_STATUS repository variable
 # (draft until you set it to "publish"); existing items keep their WordPress status.
-# Manual only while GitHub Pages is the staging site. To publish on every merge,
+# Manual only while GitHub Pages serves the site. Set the WP_URL variable first:
+# highearthorbit.com now points to GitHub Pages, not WordPress. To publish on every merge,
 # add back:  push: { branches: [master], paths: ["content/**"] }  and a nightly schedule.
 on:
   workflow_dispatch:

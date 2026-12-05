@@ -8,7 +8,8 @@ name: Deploy plugin and theme
 #   `ssh-keyscan -t ed25519 your.host`), SSH_USER, SSH_HOST
 # Variables: WP_PATH (WordPress root on the server, e.g. /home/you/highearthorbit.com),
 #   SSH_PORT (optional, default 22), BACKUP_DIR (optional, default ~/heo-backups)
-# Manual only while GitHub Pages is the staging site. To deploy on merge, add back:
+# Manual only while GitHub Pages serves the site. Set the WP_URL variable first:
+# highearthorbit.com now points to GitHub Pages, not WordPress. To deploy on merge, add back:
 #   push: { branches: [master], paths: ["wordpress/**"] }
 on:
   workflow_dispatch:

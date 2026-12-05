@@ -1,6 +1,6 @@
 # highearthorbit.com
 
-Content and code for [highearthorbit.com](https://highearthorbit.com). Every article, talk, project and photo album is one file in `content/`. Jekyll builds them into a static site that GitHub Pages serves as the **staging site**. The same files can later be published to the WordPress site through its REST API.
+Content and code for [highearthorbit.com](https://www.highearthorbit.com). Every article, talk, project and photo album is one file in `content/`. Jekyll builds them into a static site that GitHub Pages serves at `www.highearthorbit.com`. The same files can also be published to a WordPress site through its REST API.
 
 ```
 content/
@@ -25,7 +25,7 @@ wordpress/     mu-plugin and block theme for the WordPress site
 | Workflow | When | What it does |
 | --- | --- | --- |
 | `ci.yml` | Every pull request and push to `master` | Validates content, runs tests, builds the site, checks internal links. The built site is attached to the run as the `site` artifact |
-| `pages.yml` | Push to `master`, nightly, or by hand | Builds and deploys the staging site to GitHub Pages |
+| `pages.yml` | Push to `master`, nightly, or by hand | Builds and deploys the site to GitHub Pages |
 | `sync.yml` | Mondays, or by hand | Pulls GitHub repo stats and `portfolio` repositories, the YouTube talks playlist, dated Flickr albums and Notion blog posts into `content/`, opens one pull request. Changes only inside `synced:` blocks, and posts published from Notion, auto-merge |
 | `import-wordpress.yml` | By hand | Copies WordPress posts missing from `content/_posts/` (matched by `wp_id`) into a pull request |
 | `wordpress-test.yml` | Pull requests that change `wordpress/`, `scripts/` or `schemas/` | Publishes everything into a throwaway WordPress and checks every page type |
@@ -34,7 +34,7 @@ wordpress/     mu-plugin and block theme for the WordPress site
 Rules:
 
 - **Curated vs synced fields.** Sync jobs only rewrite the `synced:` block. Everything else in a file is yours.
-- **Drafts.** `hidden: true` keeps an item off the live site. On staging (`heo.staging: true` in `_config.yml`) hidden items are shown with a Draft badge so you can review them, and every page has `noindex`. Hidden or excluded photo albums are never shown.
+- **Drafts.** `hidden: true` keeps an item off the live site. In a staging build (`heo.staging: true` in `_config.yml`) hidden items are shown with a Draft badge so you can review them, and every page has `noindex`. Hidden or excluded photo albums are never shown.
 - **Portfolio projects.** Your own repositories appear on the Projects page only when they have the GitHub topic `portfolio` (repository page › About › gear icon › Topics). The weekly sync adds a project file for each new `portfolio` repository; removing the topic takes the project off the site but keeps its file. Projects from other owners (Koop, Cedar) are curated by hand and always shown.
 - **Blog posts from Notion.** A page in the Notion Writing database becomes a post when its Tags include **Blog** and its Status is **Published** (or its Tags include **Published**). Edit those posts in Notion; the sync overwrites the file. Removing the tag or status hides the post rather than deleting it.
 - **Voice.** Posts follow `docs/voice/style-guide.md`, measured from Andrew's own posts and talks. `python -m scripts.heo.voice_check FILE` checks a draft; a Notion page with a `[TK: …]` placeholder left in it does not sync.
@@ -64,11 +64,22 @@ Article file names follow Jekyll's `YYYY-MM-DD-slug.md` (or `.html`). The URL is
 
 ## Setup
 
-### Staging site (GitHub Pages)
+### Site (GitHub Pages)
 
 1. Settings › Pages › Build and deployment › Source: **GitHub Actions**. With "Deploy from a branch", GitHub serves its own build, which skips `_plugins/`, so every page loses its styles and nav links. The deploy workflow checks for this and fails.
-2. Same page, Custom domain: clear `highearthorbit.com` (the domain stays with WordPress). The site is then at `https://ajturner.github.io/highearthorbit.com/`. To use a subdomain such as `staging.highearthorbit.com` instead, add a CNAME DNS record pointing to `ajturner.github.io` and enter it here.
-3. Settings › General › Pull Requests: enable **Allow auto-merge** (for the weekly sync).
+2. Same page, Custom domain: enter `www.highearthorbit.com`. The site deploys from a workflow, so this setting is what assigns the domain; the `CNAME` file in the repository only records it. When the certificate is ready, select **Enforce HTTPS**.
+3. DNS for `highearthorbit.com`:
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | CNAME | `www` | `ajturner.github.io` |
+   | A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+
+   The A and AAAA records make GitHub redirect `highearthorbit.com` to `www.highearthorbit.com`. Leave mail (MX) records as they are.
+4. Account Settings › Pages: add `highearthorbit.com` as a verified domain, so no other GitHub account can claim it.
+5. For a staging copy, build with `heo.staging: true` (see `docs/site-contract.md`, Builds).
+6. Settings › General › Pull Requests: enable **Allow auto-merge** (for the weekly sync).
 
 ### Sync keys (Settings › Secrets and variables › Actions)
 
@@ -83,7 +94,7 @@ GitHub repo stats need no key.
 
 ### Later: publishing to WordPress
 
-Not needed for staging. When you are ready:
+Not needed while GitHub Pages serves the site. WordPress no longer answers at `highearthorbit.com`, so set the `WP_URL` variable to the address where WordPress runs before you use these workflows. When you are ready:
 
 1. WordPress: create a user `heo-sync` (Editor) with an application password; set Settings › Reading to a static front page with **Articles** as the posts page; make sure WP-CLI is installed on the server.
 2. SSH deploy key:

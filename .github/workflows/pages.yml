@@ -1,4 +1,4 @@
-name: Deploy staging site
+name: Deploy site
 
 # Builds the Jekyll site and publishes it to GitHub Pages on every push to master.
 # Requires Settings > Pages > Source: "GitHub Actions".

@@ -80,7 +80,9 @@ A generated page such as a tag page may also go away when nothing produces it an
 
 ## 4. Builds
 
-- **Staging.** With `heo.staging: true`, drafts are shown, every page carries `noindex, nofollow`, and a banner names the live site.
+- **Public address.** The site is served at `https://www.highearthorbit.com` (`url` in `_config.yml`), and canonical links use that host. `https://highearthorbit.com` and `https://ajturner.github.io` redirect to it with the path kept.
+  *Implemented in:* `_config.yml`, `CNAME`, the GitHub Pages custom domain setting and DNS (see README.md, Setup).
+- **Staging.** The public build has `heo.staging: false`. With `heo.staging: true`, drafts are shown, every page carries `noindex, nofollow`, and a banner names the live site.
   *Implemented in:* `_config.yml`, `_layouts/default.html`.
 - **Base path.** Templates write root-relative paths (`/assets/...`) and never `relative_url`. When the site is served under a base path, root-relative `href`, `src`, `srcset` and `poster` attributes are rewritten at build time. Content outside those attributes, such as a `meta refresh`, must add the base path itself.
   *Implemented in:* `_plugins/heo.rb` (`HEO.prefix_baseurl`).
