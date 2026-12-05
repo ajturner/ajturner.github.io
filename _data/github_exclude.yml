@@ -4,7 +4,9 @@
 repos:
   - name: ajturner/plan-stuff-a-thon
     reason: Troop 380 activity planner (scouting, children)
-  - name: ajturner/highearthorbit.com
+  - name: ajturner/ajturner.github.io
     reason: this site
+  - name: ajturner/highearthorbit.com
+    reason: this site, under its earlier repository name
   - name: ajturner/ajturner.github.com
     reason: placeholder GitHub homepage from 2009

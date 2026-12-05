@@ -1,7 +1,8 @@
 # highearthorbit.com: static build of the same content WordPress publishes.
 #
-# GitHub Pages serves this build as the staging site. Content lives in content/
-# (one Markdown or HTML file per item); see README.md for the fields.
+# GitHub Pages serves this build as the public site at www.highearthorbit.com.
+# Content lives in content/ (one Markdown or HTML file per item); see README.md
+# for the fields.
 # Build locally with: bundle exec jekyll serve
 
 title: High Earth Orbit
@@ -10,17 +11,17 @@ email: ajturner@highearthorbit.com
 description: >-
   Andrew Turner, CTO of ArcGIS Hub, on open data, civic technology, the
   geospatial web, and the systems that connect them.
-url: "https://highearthorbit.com"
-# The Pages workflow sets --baseurl to the project path; keep this empty here.
+url: "https://www.highearthorbit.com"
+# The Pages workflow sets --baseurl (empty on the custom domain); keep this empty here.
 baseurl: ""
 timezone: America/New_York
 lang: en-US
 
 heo:
-  # true on staging: items with `hidden: true` are shown, marked as drafts, and
-  # every page carries noindex. Set false if this build ever serves as the
-  # public fallback for WordPress.
-  staging: true
+  # false on the public site. Set true for a staging copy: items with
+  # `hidden: true` are then shown, marked as drafts, and every page carries
+  # noindex and a banner that names the live site.
+  staging: false
   headshot: /assets/images/andrew-turner-640.jpg
   # Your projects from this GitHub account appear only if the repo has the `portfolio` topic.
   github_user: ajturner

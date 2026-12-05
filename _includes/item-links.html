@@ -12,8 +12,8 @@ own page here, where the recording is embedded.
   <a class="out" href="{{ i.video_url }}">Video{% if i.video_url contains "mediaspace.esri.com" %} on Esri Media{% endif %}</a>
 {%- endif -%}
 {%- if i.writeup_url -%}
-  {%- comment %} Link to this build's copy of the write-up when it has one, else to the live site. {% endcomment -%}
-  {%- assign wpath = i.writeup_url | replace: site.url, "" -%}
+  {%- comment %} Link to this build's copy of the write-up when it has one (with or without www), else to the given address. {% endcomment -%}
+  {%- assign wpath = i.writeup_url | replace: site.url, "" | replace: "https://highearthorbit.com", "" -%}
   {%- assign wpost = site.posts | where: "url", wpath | first -%}
   <a href="{% if wpost %}{{ wpath }}{% else %}{{ i.writeup_url }}{% endif %}">Write-up</a>
 {%- endif -%}
