@@ -6,6 +6,7 @@ Exits non-zero on any error, so CI blocks the merge.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import defaultdict
 
@@ -13,6 +14,24 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from .content import CONTENT, DATA, SCHEMAS, TYPES, iter_items
+
+
+# Characters that XML 1.0 forbids, and the CDATA end marker. jekyll-feed copies
+# each post's HTML into a CDATA section, so either one makes the feed unreadable.
+XML_INVALID = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
+CDATA_END = "]]>"
+
+
+def feed_safety_errors(rel, text: str) -> list[str]:
+    """Problems in a content file's raw text that would break the XML feeds."""
+    errors = []
+    for m in XML_INVALID.finditer(text):
+        line = text.count("\n", 0, m.start()) + 1
+        errors.append(f"{rel}: line {line}: control character {m.group()!r} is not allowed in XML (breaks the feeds)")
+    if CDATA_END in text:
+        line = text.count("\n", 0, text.index(CDATA_END)) + 1
+        errors.append(f"{rel}: line {line}: '{CDATA_END}' ends the feed's CDATA section; write ']]&gt;' instead")
+    return errors
 
 
 def _json_safe(meta):
@@ -31,6 +50,7 @@ def validate() -> list[str]:
 
     for item in iter_items():
         rel = item.path.relative_to(CONTENT.parent)
+        errors.extend(feed_safety_errors(rel, item.path.read_text(encoding="utf-8")))
         try:
             meta = _json_safe(item.meta)
         except Exception as exc:  # pragma: no cover - defensive

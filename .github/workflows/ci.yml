@@ -47,6 +47,8 @@ jobs:
           HEO_URL_MANIFEST: ${{ runner.temp }}/head-urls.json
       - name: Check internal links
         run: python3 scripts/ci/check_links.py _site "/${{ github.event.repository.name }}"
+      - name: Check that the feeds are well-formed XML
+        run: python3 scripts/ci/check_feeds.py _site
       - name: Check that WordPress URLs still resolve
         run: python3 scripts/ci/check_wordpress_urls.py _site
       # docs/site-contract.md: a URL may only disappear by a visibility decision, a
