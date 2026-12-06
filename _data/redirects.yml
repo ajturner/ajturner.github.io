@@ -17,3 +17,6 @@
   to: /articles/crisiscommons-receives-funding-from-sloan-foundation/
 - from: /articles/crisiscommons-receives-1-2m-funding/
   to: /articles/crisiscommons-receives-funding-from-sloan-foundation/
+# The Now page was folded into About (its "Now" section) in December 2026.
+- from: /now/
+  to: /about/
