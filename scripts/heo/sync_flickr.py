@@ -1,7 +1,9 @@
 """Sync Flickr albums into content/_photos/.
 
 Selection rule: albums whose title starts with a YYYY-MM-DD date, minus the IDs
-in _data/flickr_exclude.yml, plus the IDs in _data/flickr_include.yml.
+in _data/flickr_exclude.yml, plus the albums in _data/flickr_include.yml.
+An include entry names an album by `id` or, when the ID is not known, by its
+exact Flickr `title`. Its optional `place` becomes the title of the new album page.
 New albums are created visible; albums that become excluded are set hidden.
 Only public photos are read (API key, no sign-in).
 
@@ -30,6 +32,40 @@ def _list(name: str) -> dict[str, str]:
     p = DATA / name
     data = yaml.safe_load(p.read_text()) if p.exists() else None
     return {str(a["id"]): a.get("title", "") for a in (data or {}).get("albums", [])}
+
+
+def include_entries() -> list[dict]:
+    p = DATA / "flickr_include.yml"
+    data = yaml.safe_load(p.read_text()) if p.exists() else None
+    return list((data or {}).get("albums") or [])
+
+
+def resolve_include(albums: list[dict], entries: list[dict]) -> tuple[dict[str, dict], list[str]]:
+    """Match include entries to Flickr albums. Returns {album id: entry} and warnings.
+    An entry with an `id` matches that album. An entry with only a `title` matches the
+    one album with that title (case and surrounding spaces ignored)."""
+    by_title: dict[str, list[str]] = {}
+    for a in albums:
+        by_title.setdefault(a["title"]["_content"].strip().lower(), []).append(str(a["id"]))
+    ids = {str(a["id"]) for a in albums}
+    found, warnings = {}, []
+    for e in entries:
+        if e.get("id"):
+            aid = str(e["id"])
+            if aid in ids:
+                found[aid] = e
+            else:
+                warnings.append(f"include id {aid} is not one of the account's albums")
+            continue
+        matches = by_title.get(str(e.get("title", "")).strip().lower(), [])
+        if len(matches) == 1:
+            found[matches[0]] = e
+        elif not matches:
+            warnings.append(f"include title '{e.get('title')}' matches no album")
+        else:
+            warnings.append(f"include title '{e.get('title')}' matches {len(matches)} albums "
+                            f"({', '.join(matches)}); use an id")
+    return found, warnings
 
 
 def call(s, key: str, method: str, **params) -> dict:
@@ -106,7 +142,10 @@ def main(argv: list[str] | None = None) -> int:
 
     albums = call(s, key, "flickr.photosets.getList", user_id=user, per_page=500,
                   primary_photo_extras="url_l,url_m")["photosets"]["photoset"]
-    exclude, include = _list("flickr_exclude.yml"), _list("flickr_include.yml")
+    exclude = _list("flickr_exclude.yml")
+    include, warnings = resolve_include(albums, include_entries())
+    for w in warnings:
+        print(f"Flickr: warning: {w}", file=sys.stderr)
     chosen = select_albums(albums, exclude, include)
     existing = {str(i.meta.get("flickr_id")): i for i in iter_items(["_photos"])}
     created = updated = hidden = 0
@@ -120,7 +159,12 @@ def main(argv: list[str] | None = None) -> int:
         if item is None:
             m = DATED.match(title)
             date, place = (m.group(1), m.group(2)) if m else (synced["date_start"], title)
+            place = (include.get(aid) or {}).get("place") or place
             slug = slugify(f"{place} {date[:4] if date else ''}")
+            if (PHOTOS / f"{slug}.md").exists():
+                print(f"Flickr: warning: album {aid} '{title}' skipped, {slug}.md belongs to "
+                      f"another album; give it a different place in flickr_include.yml", file=sys.stderr)
+                continue
             item = Item(path=PHOTOS / f"{slug}.md", meta={
                 "source_id": f"flickr:{aid}", "title": place, "flickr_id": aid, "place": place,
                 **({"date": date} if date else {}), "hidden": False,

@@ -1,3 +1,27 @@
 # Albums to publish even though their title has no YYYY-MM-DD prefix (e.g. older trips).
-# Add entries as: - {id: "7215...", title: "New Zealand"}
-albums: []
+# Name an album by its Flickr id, or by its exact Flickr title when the id is not known:
+#   - {id: "7215...", title: "New Zealand"}
+#   - {title: "New Zealand"}
+# `place`, when given, becomes the title of the new album page. The page address is the
+# place plus the year the photos were taken, for example /photos/china-2007/.
+# The sync prints a warning for an entry that matches no album or more than one.
+albums:
+- id: '72157645860998454'
+  title: 2014 - Scotland
+  place: Scotland and Iceland
+- title: Galapagos, Ecuador
+  place: Galapagos
+- title: India - 2010
+  place: India
+- title: China 2007
+  place: China
+- title: Africa Safari
+  place: Africa
+- title: Hawaii 2007
+  place: Hawaii
+- title: Stockholm 2005
+  place: Stockholm
+- title: Midsummers Sweden
+  place: Midsummer in Sweden
+- title: Augustenborg Eco-Neighborhood
+  place: Augustenborg

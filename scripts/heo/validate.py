@@ -76,7 +76,9 @@ def validate() -> list[str]:
         if p.exists():
             data = yaml.safe_load(p.read_text()) or {}
             for entry in data.get("albums", []):
-                if not str(entry.get("id", "")).isdigit():
+                has_id = str(entry.get("id", "")).isdigit()
+                by_title = name == "flickr_include.yml" and "id" not in entry and str(entry.get("title", "")).strip()
+                if not (has_id or by_title):
                     errors.append(f"_data/{name}: album entry without numeric id: {entry}")
     return errors
 

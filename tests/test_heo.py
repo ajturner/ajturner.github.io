@@ -5,7 +5,7 @@ from pathlib import Path
 from scripts.heo import only_synced
 from scripts.heo.content import Item, dump, parse
 from scripts.heo.publish import payload
-from scripts.heo.sync_flickr import select_albums
+from scripts.heo.sync_flickr import resolve_include, select_albums
 from scripts.heo.validate import feed_safety_errors, validate
 
 
@@ -41,6 +41,22 @@ def test_flickr_selection_rule():
     ]
     chosen = select_albums(albums, exclude={"2": ""}, include={"3": ""})
     assert [a["id"] for a in chosen] == ["1", "3"]
+
+
+def test_flickr_include_matches_by_id_or_exact_title():
+    albums = [_album("1", "China 2007"), _album("2", "China"), _album("3", "Sailing "),
+              _album("4", "Sailing"), _album("5", "2014 - Scotland")]
+    found, warnings = resolve_include(albums, [
+        {"title": "china 2007", "place": "China"},
+        {"id": "5", "title": "2014 - Scotland", "place": "Scotland and Iceland"},
+        {"title": "Sailing"},
+        {"title": "Hawaii 2007"},
+        {"id": "9"},
+    ])
+    assert sorted(found) == ["1", "5"]
+    assert found["1"]["place"] == "China"
+    assert len(warnings) == 3
+    assert [a["id"] for a in select_albums(albums, exclude={}, include=found)] == ["1", "5"]
 
 
 def test_payload_maps_type_fields_and_hidden():
