@@ -36,7 +36,6 @@ heo:
     - { label: Talks, url: /talks/ }
     - { label: Photos, url: /photos/ }
     - { label: About, url: /about/ }
-    - { label: Now, url: /now/ }
 
 collections_dir: content
 permalink: /articles/:title/
