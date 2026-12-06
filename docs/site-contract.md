@@ -30,8 +30,10 @@ Each rule names where it is implemented and what enforces it. A rule with no che
 | Section pages | `/articles/`, `/projects/`, `/talks/`, `/photos/`, `/about/`, `/now/` |
 | Feeds | `/feed.xml` (writing), `/talks/feed.xml`, `/projects/feed.xml` |
 | Old feed address | `/feed/` points readers to `/feed.xml` |
+| Feed format | Each feed is well-formed Atom XML |
 
 *Implemented in:* `_config.yml` (`permalink`, `collections`), `_plugins/terms.rb`, `feed/index.html`.
+*Checked by:* `scripts/ci/check_feeds.py` parses the three built feeds. `scripts/heo/validate.py` rejects content with characters XML forbids or with `]]>`, because jekyll-feed copies post HTML into a CDATA section.
 
 ### Slugs
 

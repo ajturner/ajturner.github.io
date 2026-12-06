@@ -6,7 +6,7 @@ from scripts.heo import only_synced
 from scripts.heo.content import Item, dump, parse
 from scripts.heo.publish import payload
 from scripts.heo.sync_flickr import select_albums
-from scripts.heo.validate import validate
+from scripts.heo.validate import feed_safety_errors, validate
 
 
 def test_repository_content_is_valid():
@@ -361,3 +361,11 @@ def test_url_check_rules(tmp_path):
     # Generated pages only report.
     r = _url_check(tmp_path / "6", {"/articles/tag/x/": None}, {})
     assert r.returncode == 0
+
+
+def test_feed_safety_flags_control_characters_and_cdata_end():
+    assert feed_safety_errors("a.html", "<p>fine &amp; dandy\n\ttabs ok</p>") == []
+    errs = feed_safety_errors("a.html", "<p>one</p>\n<p>two\x0b</p>")
+    assert len(errs) == 1 and "line 2" in errs[0]
+    errs = feed_safety_errors("a.html", "<b>x</b>]]></p>")
+    assert len(errs) == 1 and "]]&gt;" in errs[0]
