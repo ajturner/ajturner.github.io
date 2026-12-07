@@ -6,7 +6,8 @@ event: Code for America Summit 2016
 location: Oakland, CA
 youtube_id: C-1MmbjTjxA
 summary: My two-minute introduction to the Scaling Civic Technology panel at the 2016 Code for America
-  Summit, on open data, empowering neighborhoods, and why civic technologists should befriend their GIS department.
+  Summit, on open data, empowering neighborhoods, and why civic technologists should befriend their GIS
+  department.
 writeup_url: https://highearthorbit.com/articles/make-friends-with-your-gis-department/
 synced:
   title: 'Andrew Turner: ESRI''s role in empowering neighborhoods'

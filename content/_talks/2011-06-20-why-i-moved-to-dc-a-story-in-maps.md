@@ -7,7 +7,8 @@ location: National Geographic, Washington, DC
 youtube_id: GAwN17vimCM
 writeup_url: https://highearthorbit.com/articles/a-company-and-a-son/
 summary: How my wife and I chose a house on Capitol Hill by mapping open data in GeoCommons, from L'Enfant's
-  1791 plan to Capital Bikeshare docks, plus the announcement that GeoCommons analysis was opening up to everyone.
+  1791 plan to Capital Bikeshare docks, plus the announcement that GeoCommons analysis was opening up
+  to everyone.
 synced:
   title: Why I moved to DC, a Story in Maps at WhereCampDC
   published_at: '2011-06-20'
