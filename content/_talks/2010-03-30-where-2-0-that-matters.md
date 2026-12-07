@@ -6,8 +6,8 @@ event: Ignite Where 2.0 2010
 location: San Jose, CA
 youtube_id: w3C1lRx0k44
 slides_url: https://www.slideshare.net/slideshow/where2-that-matters/3597607
-summary: A five-minute Ignite talk asking the Where 2.0 community to point its location technology at problems
-  that matter, from election transparency to CrisisCommons and OpenStreetMap in Haiti.
+summary: A five-minute Ignite talk asking the Where 2.0 community to point its location technology at
+  problems that matter, from election transparency to CrisisCommons and OpenStreetMap in Haiti.
 writeup_url: https://highearthorbit.com/articles/where2-0-that-matters/
 synced:
   title: 'Where 2.0 2010:  Andrew Turner, "Crisis Mapping"'

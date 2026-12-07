@@ -10,7 +10,7 @@ summary: 'Fold a pocket-sized map booklet from any ArcGIS feature layer or GeoJS
   one sheet of paper becomes an eight-page booklet with a title page, a map per place, and an index map.'
 synced:
   pages_url: https://ajturner.github.io/pocketmaps/
-  description: Ruby library to generate PocketMods and PocketMaps - small foldable paper booklets
+  description: Create small foldable paper booklets of real-places. Like old-school webmaps!
   stars: 16
   forks: 1
   language: JavaScript
