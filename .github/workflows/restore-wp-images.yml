@@ -1,0 +1,52 @@
+name: Restore WordPress images
+
+# Downloads images that posts still load from the old WordPress media library (from the
+# Wayback Machine, then the Jetpack CDN) into assets/uploads/ and points the posts at the
+# local copies. See scripts/heo/restore_wp_images.py.
+#
+# Runs on demand, and on a push to restore/wp-images, where it commits the result to that
+# branch for review in its pull request.
+on:
+  workflow_dispatch:
+  push:
+    branches: [restore/wp-images]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore images
+        run: python -m scripts.heo.restore_wp_images
+      - run: python -m scripts.heo.validate
+      - name: Commit to this branch
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add assets/uploads content
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "Restore WordPress images to assets/uploads and point posts at them" -m "$(cat restore_wp_images_report.md)"
+          git push
+      - name: Open a pull request
+        if: github.event_name == 'workflow_dispatch'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: restore/wp-images-auto
+          delete-branch: true
+          commit-message: "Restore WordPress images to assets/uploads and point posts at them"
+          title: "Restore WordPress images"
+          body-path: restore_wp_images_report.md
+          add-paths: |
+            assets/uploads/**
+            content/**
+          token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
