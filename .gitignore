@@ -10,3 +10,4 @@ heo_deploy*
 known_hosts
 .bundle/
 vendor/
+restore_wp_images_report.md
