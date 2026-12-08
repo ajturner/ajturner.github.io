@@ -58,28 +58,71 @@ def is_image(data: bytes) -> bool:
     return any(data.startswith(sig) for sig in SIGNATURES)
 
 
-def candidates(path: str) -> list[str]:
-    original = f"highearthorbit.com/wp-content/uploads/{path}"
-    return [
-        f"https://web.archive.org/web/2024id_/https://{original}",
-        f"https://web.archive.org/web/2023id_/http://{original}",
-        f"https://i0.wp.com/{original}?ssl=1",
-        f"https://{original}",
-    ]
+CDX = "https://web.archive.org/cdx/search/cdx"
+
+
+def archived_versions(http, path: str) -> list[tuple[int, str, str]]:
+    """Every capture the Wayback Machine has of this upload, best first.
+
+    WordPress saved resized copies (image-1024x735.png) beside the original, and Jetpack
+    served it through i0.wp.com with resize parameters, so the archive often has only
+    those. Ranked: the original file, then a CDN copy at full width, then the largest
+    resized copy.
+    """
+    folder, name = path.rsplit("/", 1)
+    stem, _, ext = name.rpartition(".")
+    variant = re.compile(rf"^{re.escape(stem)}(?:-(\d+)x(\d+))?\.{re.escape(ext)}$", re.I)
+    found: list[tuple[int, str, str]] = []
+    for host in ("highearthorbit.com", "i0.wp.com/highearthorbit.com", "i1.wp.com/highearthorbit.com", "i2.wp.com/highearthorbit.com"):
+        params = {"url": f"{host}/wp-content/uploads/{folder}/{stem}*", "output": "json",
+                  "filter": "statuscode:200", "fl": "timestamp,original", "collapse": "urlkey"}
+        try:
+            r = http.get(CDX, params=params, timeout=90)
+            rows = r.json()[1:] if r.status_code == 200 and r.text.strip() else []
+        except Exception:
+            rows = []
+        time.sleep(1.5)
+        for ts, original in rows:
+            fname = original.split("?")[0].rsplit("/", 1)[-1]
+            m = variant.match(fname)
+            if not m:
+                continue  # image.png's stem also matches image-1.png; skip other files
+            if m.group(1):
+                rank = int(m.group(1)) * int(m.group(2))  # resized copy: bigger is better
+            elif "wp.com" in host:
+                q = original.split("?", 1)[1] if "?" in original else ""
+                resize = re.search(r"resize=(\d+)%2C(\d+)", q, re.I)
+                rank = 10**8 if not resize else int(resize.group(1)) * int(resize.group(2))
+            else:
+                rank = 10**9  # the original upload
+            found.append((rank, ts, original))
+    found.sort(reverse=True)
+    return found
 
 
 def fetch(http, path: str) -> tuple[bytes | None, str]:
     tried = []
-    for url in candidates(path):
+    for rank, ts, original in archived_versions(http, path)[:4]:
+        url = f"https://web.archive.org/web/{ts}id_/{original}"
         try:
-            r = http.get(url, timeout=60, allow_redirects=True)
-        except Exception as e:  # network errors: try the next source
+            r = http.get(url, timeout=90)
+            if r.status_code == 200 and is_image(r.content):
+                return r.content, url
+            tried.append(f"{url} ({r.status_code})")
+        except Exception as e:
             tried.append(f"{url} ({type(e).__name__})")
-            continue
-        if r.status_code == 200 and is_image(r.content):
-            return r.content, url
-        tried.append(f"{url} ({r.status_code})")
-        time.sleep(0.5)  # be gentle with the Wayback Machine
+        time.sleep(1.5)
+    if not tried:
+        tried.append("no capture in the Wayback Machine")
+    for url in (f"https://i0.wp.com/highearthorbit.com/wp-content/uploads/{path}?ssl=1",
+                f"https://highearthorbit.com/wp-content/uploads/{path}"):
+        try:
+            r = http.get(url, timeout=60)
+            if r.status_code == 200 and is_image(r.content):
+                return r.content, url
+            tried.append(f"{url.split('/')[2]} ({r.status_code})")
+        except Exception as e:
+            tried.append(f"{url.split('/')[2]} ({type(e).__name__})")
     return None, "; ".join(tried)
 
 
@@ -131,6 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     http = session()
     ok: dict[str, str] = {}
     missing: dict[str, str] = {}
+    sources: dict[str, str] = {}
     for p in sorted(paths):
         dest = UPLOADS / p
         if dest.exists() and is_image(dest.read_bytes()):
@@ -140,12 +184,13 @@ def main(argv: list[str] | None = None) -> int:
         data, source = fetch(http, p)
         if data is None:
             missing[p] = source
-            print(f"  MISSING {p}")
+            print(f"  MISSING {p}: {source}")
             continue
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
         ok[p] = f"/assets/uploads/{p}"
-        print(f"  got   {p}  ({len(data):,} bytes from {source.split('/')[2]})")
+        sources[p] = source
+        print(f"  got   {p}  ({len(data):,} bytes) from {source}")
 
     changed = []
     for f, text in files.items():
@@ -165,10 +210,14 @@ def main(argv: list[str] | None = None) -> int:
     ]
     if changed:
         lines += ["## Files updated", ""] + [f"- `{c}`" for c in changed] + [""]
+    resized = {p: s for p, s in sources.items() if not s.split("?")[0].endswith("/" + p.rsplit("/", 1)[1])}
+    if resized:
+        lines += ["## Restored from a resized or CDN copy", ""]
+        lines += [f"- `{p}` from {s}" for p, s in sorted(resized.items())] + [""]
     if missing:
         lines += ["## Not found (left pointing at the old URL)", ""]
         for p, why in sorted(missing.items()):
-            lines.append(f"- `{p}` in {', '.join(f'`{w}`' for w in paths[p])}")
+            lines.append(f"- `{p}` in {', '.join(f'`{w}`' for w in paths[p])}: {why}")
         lines.append("")
     report = "\n".join(lines)
     REPORT.write_text(report, encoding="utf-8")
