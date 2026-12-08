@@ -4,12 +4,10 @@ name: Restore WordPress images
 # Wayback Machine, then the Jetpack CDN) into assets/uploads/ and points the posts at the
 # local copies. See scripts/heo/restore_wp_images.py.
 #
-# Runs on demand, and on a push to restore/wp-images, where it commits the result to that
-# branch for review in its pull request.
+# Run it from the Actions tab if more old WordPress image URLs turn up; it opens a pull
+# request with what it found and lists anything the archive never saved.
 on:
   workflow_dispatch:
-  push:
-    branches: [restore/wp-images]
 
 permissions:
   contents: write
