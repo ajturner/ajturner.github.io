@@ -10,7 +10,7 @@ featured: true
 synced:
   pages_url: ''
   description: Transform, query, and download geospatial data on the web.
-  stars: 717
+  stars: 716
   forks: 135
   language: JavaScript
   homepage: http://koopjs.github.io
