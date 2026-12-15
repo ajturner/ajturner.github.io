@@ -8,10 +8,8 @@ youtube_id: H_cdn2kVB-E
 summary: Emerging technology trends and what they mean for developers building on ArcGIS.
 synced:
   title: Technology Trends
-  published_at: '2017-03-08'
+  published_at: ''
   channel: Esri Events
-  description: Andrew Turner, Director of Esri's R&D Center in Washington, DC discusses some emerging
-    technology trends. Also, Senior Software Architect and Big Data Advocate Mansour Raad demonstrates
-    machine learning used for traffic analysis.
-  thumbnail: https://i1.ytimg.com/vi/H_cdn2kVB-E/hqdefault.jpg
+  description: ''
+  thumbnail: https://i.ytimg.com/vi/H_cdn2kVB-E/hqdefault.jpg
 ---

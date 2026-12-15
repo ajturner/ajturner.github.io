@@ -11,10 +11,10 @@ summary: A five-minute Ignite talk asking the Where 2.0 community to point its l
 writeup_url: https://highearthorbit.com/articles/where2-0-that-matters/
 synced:
   title: 'Where 2.0 2010:  Andrew Turner, "Crisis Mapping"'
-  published_at: '2010-04-01'
+  published_at: ''
   channel: O'Reilly
-  description: "Andrew Turner (FortiusOne), \n\"Crisis Mapping\""
-  thumbnail: https://i4.ytimg.com/vi/w3C1lRx0k44/hqdefault.jpg
+  description: ''
+  thumbnail: https://i.ytimg.com/vi/w3C1lRx0k44/hqdefault.jpg
 ---
 
 [Download the video](/assets/video/2010-03-30-ignite-where-2010-where-2-0-that-matters.mp4) (5 minutes, 13 MB). An archive copy of the recording O'Reilly posted to YouTube on April 1, 2010, as "Crisis Mapping". I wrote it up the next day in [Where2.0 that matters](/articles/where2-0-that-matters/), and looked back at it in [Watching Back: Where 2.0 That Matters](/articles/watching-back-where-2-0-that-matters/).

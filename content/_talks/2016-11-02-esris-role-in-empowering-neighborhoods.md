@@ -11,10 +11,10 @@ summary: My two-minute introduction to the Scaling Civic Technology panel at the
 writeup_url: https://highearthorbit.com/articles/make-friends-with-your-gis-department/
 synced:
   title: 'Andrew Turner: ESRI''s role in empowering neighborhoods'
-  published_at: '2016-11-08'
+  published_at: ''
   channel: Code for America
-  description: Andrew Turner speaks briefly on ESRI's role in empowering neighborhoods.
-  thumbnail: https://i4.ytimg.com/vi/C-1MmbjTjxA/hqdefault.jpg
+  description: ''
+  thumbnail: https://i.ytimg.com/vi/C-1MmbjTjxA/hqdefault.jpg
 ---
 
 [Download the video](/assets/video/2016-11-02-code-for-america-summit-esri-neighborhoods.mp4) (2 minutes, 6.5 MB). An archive copy of the recording Code for America posted to YouTube on November 8, 2016. I wrote about it in [Make Friends with Your GIS Department](/articles/make-friends-with-your-gis-department/).
