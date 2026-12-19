@@ -62,8 +62,10 @@ A generated page such as a tag page may also go away when nothing produces it an
 
 - Static hosting cannot send HTTP redirects, so each redirect is a page with a `canonical` link and an immediate `meta refresh` to the new URL, marked `noindex`.
 - A redirect whose target is not built fails the build.
+- **Early WordPress addresses.** Before WordPress moved posts under `/articles/`, it served them at the site root (`/289/`, `/writing-microformats/`). Each built article whose `legacy_url` is such an address gets a redirect from it, unless the site already builds that URL or `_data/redirects.yml` lists it. When two articles share one old address, the older article keeps it. Hidden articles are not built, so their old addresses get no redirect.
 
-*Implemented in:* `_plugins/redirects.rb`, from `_data/redirects.yml`.
+*Implemented in:* `_plugins/redirects.rb`, from `_data/redirects.yml` and each article's `legacy_url`.
+*Checked by:* `tests/test_heo.py::test_legacy_wordpress_urls_redirect_to_their_post`, which also rejects an old address that would shadow a section page or another article.
 
 ## 3. Visibility
 

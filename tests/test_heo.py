@@ -385,3 +385,45 @@ def test_feed_safety_flags_control_characters_and_cdata_end():
     assert len(errs) == 1 and "line 2" in errs[0]
     errs = feed_safety_errors("a.html", "<b>x</b>]]></p>")
     assert len(errs) == 1 and "]]&gt;" in errs[0]
+
+
+def legacy_path(url):
+    """Mirror of HEO.legacy_path in _plugins/redirects.rb."""
+    import re as _re
+    from urllib.parse import urlsplit
+    if not url:
+        return None
+    u = urlsplit(str(url))
+    host = (u.hostname or "").removeprefix("www.")
+    if (u.hostname and host != "highearthorbit.com") or u.query or not u.path:
+        return None
+    try:
+        path = _re.sub(rb"%([0-9A-Fa-f]{2})", lambda m: bytes([int(m.group(1), 16)]), u.path.encode()).decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    path = path if path.endswith("/") else path + "/"
+    return None if path == "/" else path
+
+
+def test_legacy_wordpress_urls_redirect_to_their_post():
+    """Each old root URL (/289/) that a post lists as legacy_url gets a redirect from
+    _plugins/redirects.rb. None may shadow a real section or another post's address."""
+    import re as _re
+    import yaml as _yaml
+    root = Path(__file__).resolve().parent.parent
+    assert legacy_path("http://highearthorbit.com/289/") == "/289/"
+    assert legacy_path("http://highearthorbit.com/?p=289") is None
+    assert legacy_path("https://example.com/289/") is None
+    posts, legacy = {}, {}
+    for path in sorted((root / "content/_posts").iterdir()):
+        front = _yaml.safe_load(path.read_text(encoding="utf-8").split("---")[1])
+        slug = front.get("slug") or _re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
+        url = f"/articles/{slug}/"
+        posts[url] = path.name
+        p = legacy_path(front.get("legacy_url"))
+        if p and p != url:
+            legacy.setdefault(p, []).append(path.name)
+    assert "/289/" in legacy, "post 289 has lost its legacy_url"
+    sections = {"/articles/", "/projects/", "/talks/", "/photos/", "/about/", "/timeline/", "/feed/"}
+    shadowing = sorted(p for p in legacy if p in sections or p in posts)
+    assert not shadowing, shadowing
