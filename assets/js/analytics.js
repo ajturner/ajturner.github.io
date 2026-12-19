@@ -13,5 +13,7 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
-  gtag('config', ID);
+  // Send the page address without its query string: some apps put names or settings
+  // in the query (for example ?pilot=Handle), and those should not leave the device.
+  gtag('config', ID, { page_location: location.origin + location.pathname });
 })();
