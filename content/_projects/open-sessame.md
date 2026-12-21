@@ -16,11 +16,11 @@ synced:
   pages_url: https://ajturner.github.io/spacecraft/
   description: The Spacecraft Simulation Framework is a collection of toolkits & libraries to assist in
     the modeling, testing & analysis of spacecraft.
-  stars: 3
+  stars: 4
   forks: 4
   language: C++
   homepage: http://spacecraft.sourceforge.net
-  pushed_at: '2026-12-04'
+  pushed_at: '2026-12-16'
   topics:
   - portfolio
   archived: false

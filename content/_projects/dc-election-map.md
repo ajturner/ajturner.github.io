@@ -16,7 +16,7 @@ synced:
   forks: 0
   language: TypeScript
   homepage: https://ajturner.github.io/dc-elections/
-  pushed_at: '2022-10-25'
+  pushed_at: '2026-12-16'
   topics:
   - components
   - dc

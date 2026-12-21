@@ -10,11 +10,11 @@ summary: Chrome extension that shows the sitemap of an ArcGIS Hub site.
 synced:
   pages_url: https://ajturner.github.io/hub-sitemap/
   description: Chrome extension to show hub sitemaps.
-  stars: 1
+  stars: 2
   forks: 0
   language: JavaScript
   homepage: https://ajturner.github.io/hub-sitemap/
-  pushed_at: '2026-06-13'
+  pushed_at: '2026-12-16'
   topics:
   - arcgis
   - arcgis-hub

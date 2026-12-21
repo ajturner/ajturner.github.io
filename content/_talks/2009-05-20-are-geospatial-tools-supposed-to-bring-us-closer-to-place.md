@@ -9,8 +9,11 @@ summary: A short Where 2.0 talk on whether the tools we build bring people close
   in, or further away.
 synced:
   title: 'Where 09:  Andrew Turner, "Are Geospatial Tools Supposed To Bring Us Closer To Place?"'
-  published_at: ''
+  published_at: '2009-05-27'
   channel: O'Reilly
-  description: ''
-  thumbnail: https://i.ytimg.com/vi/DTU_jSWpQPE/hqdefault.jpg
+  description: |-
+    Andrew Turner (FortiusOne) Rachel Weidinger (Common Knowledge) Marnie Webb (TechSoup Global) Hillary Hartley (NIC, Inc.),
+
+    "Are Geospatial Tools Supposed To Bring Us Closer To Place?"
+  thumbnail: https://i1.ytimg.com/vi/DTU_jSWpQPE/hqdefault.jpg
 ---

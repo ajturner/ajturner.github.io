@@ -17,7 +17,7 @@ synced:
   forks: 0
   language: TypeScript
   homepage: https://ajturner.github.io/dc-council/
-  pushed_at: '2023-02-10'
+  pushed_at: '2026-12-16'
   topics:
   - portfolio
   archived: false

@@ -14,7 +14,7 @@ synced:
   forks: 9
   language: JavaScript
   homepage: https://ajturner.github.io/geopress
-  pushed_at: '2026-11-07'
+  pushed_at: '2026-12-16'
   topics:
   - geospatial
   - maps

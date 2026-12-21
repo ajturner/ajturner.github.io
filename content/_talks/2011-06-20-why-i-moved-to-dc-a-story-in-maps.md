@@ -11,10 +11,11 @@ summary: How my wife and I chose a house on Capitol Hill by mapping open data in
   to everyone.
 synced:
   title: Why I moved to DC, a Story in Maps at WhereCampDC
-  published_at: ''
+  published_at: '2011-06-20'
   channel: WhereCampDC
-  description: ''
-  thumbnail: https://i.ytimg.com/vi/GAwN17vimCM/hqdefault.jpg
+  description: "Andrew Turner of GeoIQ: \"Why I moved to DC, a Story in Maps\" at WhereCampDC's Friday\
+    \ June 10th Spatial Ignite.\r\n\r\nVideo by TuckerWalsh.com"
+  thumbnail: https://i4.ytimg.com/vi/GAwN17vimCM/hqdefault.jpg
 ---
 
 [Download the video](/assets/video/2011-06-10-spatial-ignite-why-i-moved-to-dc.mp4) (7.5 minutes, 20 MB). An archive copy of the recording WhereCampDC posted to YouTube on June 20, 2011. Video by [TuckerWalsh.com](http://tuckerwalsh.com). I wrote about watching it again in [Watching Back: Why I Moved to DC](/articles/watching-back-why-i-moved-to-dc/).
