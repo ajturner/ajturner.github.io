@@ -15,7 +15,7 @@ synced:
   forks: 1
   language: JavaScript
   homepage: http://ajturner.github.io/pocketmaps/
-  pushed_at: '2026-11-06'
+  pushed_at: '2026-12-16'
   topics:
   - geospatial
   - maps
