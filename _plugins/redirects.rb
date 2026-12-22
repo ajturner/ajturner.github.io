@@ -11,7 +11,7 @@ module HEO
     priority :lowest
 
     def generate(site)
-      rules = Array(site.data["redirects"])
+      rules = Array(site.data["redirects"]) + legacy_rules(site)
       return if rules.empty?
       base = site.config["baseurl"].to_s.chomp("/")
       urls = (site.pages + site.documents).map(&:url)
@@ -39,6 +39,29 @@ module HEO
           </html>
         HTML
         site.pages << page
+      end
+    end
+
+    private
+
+    # Before the WordPress site moved articles under /articles/, a post lived at
+    # /<slug>/ or /<ID>/. Every post imported with a legacy_url gets a redirect from
+    # /<slug>/, and from the path in legacy_url when that records a different one
+    # (many record only ?p=<ID>, which a static site cannot redirect).
+    def legacy_rules(site)
+      taken = (site.pages + site.documents).map(&:url)
+      taken += Array(site.data["redirects"]).map { |r| r["from"].to_s }
+      posts = site.posts.docs.select { |p| p.data["legacy_url"] }.sort_by(&:date)
+      recorded = posts.map do |post|
+        path = post.data["legacy_url"].to_s[%r{\Ahttps?://(?:www\.)?highearthorbit\.com(/[^?#]+)}, 1]
+        [path, post.url] unless path.nil? || path.start_with?("/articles/")
+      end.compact
+      by_slug = posts.map { |post| [post.url.delete_prefix("/articles"), post.url] }
+      (recorded + by_slug).filter_map do |path, to|
+        from = "#{path.chomp("/")}/"
+        next if from == "/" || taken.include?(from)
+        taken << from
+        { "from" => from, "to" => to }
       end
     end
   end

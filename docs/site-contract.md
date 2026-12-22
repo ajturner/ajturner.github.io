@@ -62,8 +62,9 @@ A generated page such as a tag page may also go away when nothing produces it an
 
 - Static hosting cannot send HTTP redirects, so each redirect is a page with a `canonical` link and an immediate `meta refresh` to the new URL, marked `noindex`.
 - A redirect whose target is not built fails the build.
+- Posts imported from WordPress with a `legacy_url` also redirect from `/<slug>/`, and from the path recorded in `legacy_url` when it differs, unless a page or a `_data/redirects.yml` entry already has that address. The oldest post wins when two claim one path.
 
-*Implemented in:* `_plugins/redirects.rb`, from `_data/redirects.yml`.
+*Implemented in:* `_plugins/redirects.rb`, from `_data/redirects.yml` and each post's `legacy_url`.
 
 ## 3. Visibility
 

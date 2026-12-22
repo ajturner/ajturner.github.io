@@ -20,3 +20,10 @@
 # The Now page was folded into About (its "Now" section) in December 2026.
 - from: /now/
   to: /about/
+# WordPress category pages, linked from old posts.
+- from: /category/bookmarks/
+  to: /articles/category/bookmarks/
+- from: /category/conference/
+  to: /articles/category/conference/
+- from: /category/geo/
+  to: /articles/category/geo/

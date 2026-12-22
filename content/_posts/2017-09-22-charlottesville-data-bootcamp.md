@@ -46,7 +46,7 @@ I had the fortune to start working with small communities around the world to us
 
 ## Data Driven Citizenship
 
-In 2015, [Pew research study found]([http://www.pewinternet.org/2015/04/21/open-government-data/]) “65% of Americans in the prior 12 months have used the internet to find data or information pertaining to government.” 
+In 2015, [Pew research study found](http://www.pewinternet.org/2015/04/21/open-government-data/) “65% of Americans in the prior 12 months have used the internet to find data or information pertaining to government.” 
 
 Few Americans think governments are very effective in sharing data they collect with the public:
   - Just 5% say the federal government does this very effectively, with another 39% saying the federal government does this somewhat effectively.
